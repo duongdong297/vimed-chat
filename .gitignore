@@ -9,3 +9,25 @@ chroma_db/
 flagged/
 .venv/
 venv/
+
+# Local research, generated sites and media; keep future submission notebooks trackable.
+*.md
+*.markdown
+!/README.md
+/docs/
+/reports/
+/figures/
+/research/
+/notebooks/ViCare_Chatbot_Colab.ipynb
+/notebooks/ViCare_Safe_v3.ipynb
+/scripts/build_browser_bot.py
+/scripts/build_chat_notebook.py
+/scripts/build_notebook.py
+/scripts/build_site.py
+/scripts/make_examples.py
+/scripts/update_readme.py
+/tests/test_frozen_split.py
+/.impeccable/
+*.html
+*.htm
+screenshots/

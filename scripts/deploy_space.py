@@ -4,7 +4,6 @@ Cần token Hugging Face quyền Write trong biến môi trường HF_TOKEN.
 Tùy chọn: HF_SPACE_ID (mặc định "<tên-tài-khoản>/ViCare-Safe").
 Chạy tay:  HF_TOKEN=hf_xxx python scripts/deploy_space.py   (hoặc tự động qua GitHub Actions)
 """
-import json
 import os
 import shutil
 import tempfile
@@ -14,7 +13,7 @@ from huggingface_hub import HfApi
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["app.py", "vicare_safe", "artifacts/e5_small_chunks.f16.npy", "artifacts/chunk_ids.json",
-         "artifacts/confidence.json", "reports/metrics.json", "research/results/ui-research-summary-v1.md", "LICENSE"]
+         "artifacts/confidence.json", "LICENSE"]
 GRADIO_VERSION = "6.32.0"
 
 SPACE_README = f"""---
@@ -68,9 +67,6 @@ def main() -> None:
         api.upload_folder(folder_path=str(tmp), repo_id=space_id, repo_type="space",
                           commit_message="Deploy ViCare-Safe from GitHub")
     url = f"https://huggingface.co/spaces/{space_id}"
-    docs = ROOT / "docs"
-    if docs.exists():   # trang GitHub Pages đọc file này để bật nút "Mở demo trực tiếp"
-        (docs / "space.json").write_text(json.dumps({"url": url}))
     print(f"✅ Space: {url}")
 
 
