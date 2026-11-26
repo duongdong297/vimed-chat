@@ -1,3 +1,6 @@
+"""Kết quả nghiên cứu được đóng gói cùng giao diện."""
+
+RESEARCH_SUMMARY = """\
 ## Kết quả nghiên cứu
 
 Các kết quả dưới đây dùng để phát triển và kiểm tra hệ thống; **test v1 chưa được đánh giá**. Các chỉ số truy hồi đo việc tìm thấy tài liệu gold, không đo độ đúng y khoa. Mỗi câu có một gold nên Recall@k tương đương Hit@k theo tài liệu.
@@ -49,4 +52,5 @@ Baseline dùng prompt notebook với Qwen local qua **llama.cpp**, không phải
 
 Cả hai cột Judge dùng prompt notebook trên Markdown đầy đủ; Judge từng chấm câu từ chối là đúng nên điểm chỉ để tham khảo, **không phải độ đúng đã xác minh**. Điều chỉnh chỉ tính điểm khi trạng thái là có trả lời. Lượt Judge cũ chỉ chấm bằng evidence-only cho ViMed Chat là 6/10 thô và 4/10 sau điều chỉnh, khác đầu vào nên không thay cho cột trên. Mẫu 10/15 nhỏ; không khái quát thành kết quả an toàn.
 
-Pilot Qwen ban đầu trên 2 dev và 2 OOS mỗi nhánh đều từ chối; mẫu nhỏ không đủ so sánh. Các kết quả và protocol chi tiết được lưu trong `research/results/` của dự án.
+Pilot Qwen ban đầu trên 2 dev và 2 OOS mỗi nhánh đều từ chối; mẫu nhỏ không đủ so sánh. Các số liệu trên là kết quả đã lưu của dự án.
+"""

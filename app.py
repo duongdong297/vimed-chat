@@ -13,6 +13,7 @@ from vicare_safe.confidence import ConfidenceModel
 from vicare_safe.data import load_kb
 from vicare_safe.pipeline import ViCareSafe, build_restorer
 from vicare_safe.retrieval import HybridRetriever, Reranker, load_embedder
+from vicare_safe.research_summary import RESEARCH_SUMMARY
 
 ROOT = Path(__file__).resolve().parent
 
@@ -61,13 +62,6 @@ def chat(message, history):
     a = APP.ask(str(message), _user_turns(history))
     text = a.markdown.replace("ViCare hiểu", "Hệ thống hiểu").replace("ViCare không đưa ra câu trả lời", "Hệ thống không đưa ra câu trả lời")
     return text + f"\n\n<sub>Hoàn tất trong {time.time() - t0:.1f} giây · trích xuất từ tài liệu</sub>"
-
-
-def results_markdown() -> str:
-    path = ROOT / "research/results/ui-research-summary-v1.md"
-    if not path.exists():
-        return "Chưa có kết quả nghiên cứu trong thư mục này."
-    return path.read_text(encoding="utf-8")
 
 
 CSS = """
@@ -187,7 +181,7 @@ Nếu có dấu hiệu nguy hiểm, liên hệ cấp cứu địa phương hoặ
 """)
         with gr.Tab("Nghiên cứu"):
             with gr.Column(elem_id="research"):
-                gr.Markdown(results_markdown())
+                gr.Markdown(RESEARCH_SUMMARY)
 
 if __name__ == "__main__":
     theme = gr.themes.Base(primary_hue="teal", neutral_hue="slate")

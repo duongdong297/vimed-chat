@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   deploy:
@@ -17,7 +17,7 @@ jobs:
         id: check
         run: echo "ok=${{ secrets.HF_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
       - if: steps.check.outputs.ok != 'true'
-        run: echo "::notice::Chưa có secret HF_TOKEN – bỏ qua deploy. Xem README mục 'Triển khai demo'."
+        run: echo "::notice::Chưa có secret HF_TOKEN – bỏ qua deploy."
       - if: steps.check.outputs.ok == 'true'
         uses: actions/setup-python@v5
         with:
@@ -30,13 +30,3 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
         run: python scripts/deploy_space.py
-      - if: steps.check.outputs.ok == 'true'
-        name: Ghi link Space vào trang GitHub Pages
-        run: |
-          if ! git diff --quiet -- docs/space.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/space.json
-            git commit -m "docs: link Hugging Face Space"
-            git push
-          fi
