@@ -13,8 +13,8 @@ WARNING = "⚠️ *Thông tin chỉ mang tính tham khảo, không thay thế t�
 REFUSAL = "Tôi không tìm thấy thông tin này trong kho tài liệu."
 CONF_NOTE = "khả năng tài liệu phù hợp nằm trong các nguồn dưới đây – không phải độ chính xác y khoa"
 
-FOLLOWUP_START = ("vay ", "the con", "the thi", "nhu vay", "neu vay", "con truong hop", "con tre", "con nguoi")
-FOLLOWUP_ANY = ["truong hop nay", "truong hop do", "thi sao", "benh nay", "thuoc nay", "cai do", "dieu do",
+FOLLOWUP_START = ("vay ", "the con ", "the thi", "nhu vay", "neu vay", "con truong hop")
+FOLLOWUP_ANY = ["truong hop nay", "truong hop do", "benh nay", "thuoc nay", "cai do", "dieu do",
                 "tinh trang nay", "tinh trang do"]
 
 
@@ -42,7 +42,7 @@ def preprocess_query(text: str, restorer: DiacriticRestorer) -> tuple[str, bool,
 
 def is_followup(question: str) -> bool:
     f = fold(question).strip()
-    return len(f.split()) <= 4 or f.startswith(FOLLOWUP_START) or match_any(f, FOLLOWUP_ANY)
+    return f.startswith(FOLLOWUP_START) or match_any(f, FOLLOWUP_ANY)
 
 
 @dataclass

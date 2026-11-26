@@ -14,7 +14,7 @@ from huggingface_hub import HfApi
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["app.py", "vicare_safe", "artifacts/e5_small_chunks.f16.npy", "artifacts/chunk_ids.json",
-         "artifacts/confidence.json", "reports/metrics.json", "LICENSE"]
+         "artifacts/confidence.json", "reports/metrics.json", "research/results/ui-research-summary-v1.md", "LICENSE"]
 GRADIO_VERSION = "6.32.0"
 
 SPACE_README = f"""---

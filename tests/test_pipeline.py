@@ -49,6 +49,20 @@ def test_followup():
     assert not is_followup("Hôm nay giá vàng bao nhiêu?")
 
 
+def test_understand_followup_only_with_context_cues(chunks, embedder):
+    app = _app(chunks, embedder)
+    history = ["Trẻ sốt cần làm gì?", "Viem gan B lay qua duong nao?"]
+    for question in ("Con tôi 5 tuổi bị sốt thì sao?", "Trẻ bị sốt?", "Còn trẻ bị sốt thì sao?"):
+        result = app.understand(question, history)
+        assert not result.followup
+        assert result.query == app.preprocess(question)[0]
+    for question in ("Vậy trường hợp này có nguy hiểm không?", "Thế còn trẻ em?"):
+        result = app.understand(question, history)
+        assert result.followup
+        assert result.query == f"{app.preprocess(history[-1])[0]} {app.preprocess(question)[0]}"
+        assert not app.understand(question, []).followup
+
+
 def test_teencode_plus_unaccented_is_restored():
     from vicare_safe.pipeline import preprocess_query
     restorer = DiacriticRestorer().fit(["con tôi bị sốt cao co giật phải làm gì"] * 3)
